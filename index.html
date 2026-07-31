@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agosto Verde Claro | Conscientização sobre o Linfoma</title>
+<meta name="description" content="Campanha Agosto Verde Claro: informações sobre linfoma, tipos, sintomas, fatores de risco, diagnóstico, tratamento, prevenção e quiz interativo." />
+
+<!-- ===== CDNs (Tailwind, Font Awesome, Google Fonts) ===== -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="icon" type="image/x-icon" href="/img/laço verde.png">
+
+<script>
+  /* Configuração do Tailwind: fonte Poppins + paleta verde claro / branco / cinza */
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+        colors: {
+          verde: {
+            50: '#f1faf3', 100: '#dcf3e2', 200: '#bbe7c8', 300: '#8ed4a5',
+            400: '#5cbb7c', 500: '#39a05e', 600: '#288049', 700: '#22663c',
+            800: '#1e5132', 900: '#19432b'
+          }
+        },
+        keyframes: {
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(28px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          float:  { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } }
+        },
+        animation: { fadeUp: 'fadeUp .7s ease-out forwards', float: 'float 6s ease-in-out infinite' }
+      }
+    }
+  }
+</script>
+<style>
+  /* Poucos estilos utilitários que o Tailwind CDN não cobre nativamente */
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  ::selection { background: #bbe7c8; }
+</style>
+</head>
+
+<body class="font-sans bg-white text-gray-700 antialiased">
+
+<!-- ===================== MENU FIXO ===================== -->
+<header id="header" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="#inicio" class="flex items-center gap-2 font-bold text-verde-700 text-lg">
+      <i class="fa-solid fa-ribbon text-verde-400"></i> Agosto <span class="text-gray-500 font-medium">Verde Claro</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-1 text-sm font-medium">
+      <li><a href="#campanha"  class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">A Campanha</a></li>
+      <li><a href="#tipos"     class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Tipos</a></li>
+      <li><a href="#sintomas"  class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Sintomas</a></li>
+      <li><a href="#riscos"    class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Riscos</a></li>
+      <li><a href="#diagnostico" class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Diagnóstico</a></li>
+      <li><a href="#tratamento" class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Tratamento</a></li>
+      <li><a href="#prevencao" class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Prevenção</a></li>
+      <li><a href="#videos"    class="px-3 py-2 rounded-lg text-gray-600 hover:text-verde-700 hover:bg-verde-50 transition">Vídeos</a></li>
+      <li><a href="#quiz" class="ml-2 px-4 py-2 rounded-lg bg-verde-500 text-white shadow-sm shadow-verde-200 hover:bg-verde-600 hover:-translate-y-0.5 transition">Quiz</a></li>
+    </ul>
+
+    <button id="btnMenu" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-lg text-verde-700 hover:bg-verde-50 transition">
+      <i id="iconMenu" class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div id="menuMobile" class="lg:hidden hidden border-t border-gray-100 bg-white">
+    <ul class="px-4 py-3 space-y-1 text-sm font-medium">
+      <li><a href="#campanha"    class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">A Campanha</a></li>
+      <li><a href="#tipos"       class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Tipos de Linfoma</a></li>
+      <li><a href="#sintomas"    class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Sintomas</a></li>
+      <li><a href="#riscos"      class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Fatores de Risco</a></li>
+      <li><a href="#diagnostico" class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Diagnóstico</a></li>
+      <li><a href="#tratamento"  class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Tratamento</a></li>
+      <li><a href="#prevencao"   class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Prevenção</a></li>
+      <li><a href="#precoce"     class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Diagnóstico Precoce</a></li>
+      <li><a href="#videos"      class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Vídeos</a></li>
+      <li><a href="#galeria"     class="block px-3 py-2 rounded-lg hover:bg-verde-50 hover:text-verde-700 transition">Galeria</a></li>
+      <li><a href="#quiz"        class="block px-3 py-2 rounded-lg bg-verde-500 text-white text-center mt-2">Fazer o Quiz</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="inicio" class="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-gradient-to-b from-verde-50 via-white to-white overflow-hidden">
+  <div class="absolute -top-24 -right-24 w-96 h-96 bg-verde-100 rounded-full blur-3xl opacity-60"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid lg:grid-cols-2 gap-12 items-center">
+    <div class="animate-fadeUp">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-verde-100 text-verde-700 text-xs font-semibold tracking-wide uppercase">
+        <i class="fa-solid fa-ribbon"></i> Campanha Nacional • Agosto
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight">
+        Agosto <span class="text-verde-500">Verde Claro</span><br />
+        <span class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gray-600">Conscientização sobre o Linfoma</span>
+      </h1>
+      <p class="mt-6 text-base sm:text-lg text-gray-600 max-w-xl">
+        O linfoma é um câncer que se origina no sistema linfático, parte essencial da nossa defesa imunológica.
+        Conhecer os sinais, procurar o médico cedo e informar-se salva vidas: a maioria dos linfomas tem
+        altas chances de cura quando descoberta no início.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#sintomas" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-verde-500 text-white font-semibold shadow-lg shadow-verde-200 hover:bg-verde-600 hover:-translate-y-0.5 transition">
+          <i class="fa-solid fa-stethoscope"></i> Conhecer os sintomas
+        </a>
+        <a href="#quiz" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-verde-200 text-verde-700 font-semibold hover:bg-verde-50 hover:-translate-y-0.5 transition">
+          <i class="fa-solid fa-circle-question"></i> Testar meus conhecimentos
+        </a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
+        <div class="text-center bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md transition">
+          <dt class="text-2xl font-bold text-verde-600">+80%</dt><dd class="text-xs text-gray-500 mt-1">de cura no linfoma de Hodgkin inicial</dd>
+        </div>
+        <div class="text-center bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md transition">
+          <dt class="text-2xl font-bold text-verde-600">+70</dt><dd class="text-xs text-gray-500 mt-1">subtipos de linfoma catalogados</dd>
+        </div>
+        <div class="text-center bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md transition">
+          <dt class="text-2xl font-bold text-verde-600">12 mil</dt><dd class="text-xs text-gray-500 mt-1">novos casos por ano no Brasil (estimativa)</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative animate-fadeUp">
+      <img src="/img/ribbon.jpg" alt="Laço verde claro, símbolo da campanha Agosto Verde Claro" width="1280" height="720"
+           class="rounded-3xl shadow-2xl shadow-verde-100 border border-verde-100 animate-float" />
+      <div class="hidden sm:flex absolute -bottom-6 -left-6 items-center gap-3 bg-white rounded-2xl shadow-xl border border-gray-100 px-5 py-4">
+        <i class="fa-solid fa-heart-pulse text-verde-500 text-2xl"></i>
+        <p class="text-sm font-medium text-gray-700 leading-tight">Diagnóstico precoce<br /><span class="text-gray-500 font-normal">aumenta as chances de cura</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== A CAMPANHA ===================== -->
+<section id="campanha" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-3xl">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">A Campanha</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">O que é o Agosto Verde Claro?</h2>
+      <p class="mt-4 text-gray-600">
+        O <strong>Agosto Verde Claro</strong> é a campanha mundial de conscientização sobre o linfoma, simbolizada
+        pelo laço verde claro (lime green). Durante todo o mês de agosto, instituições de saúde, hospitais,
+        associações de pacientes e escolas promovem ações educativas para informar a população sobre os sinais
+        de alerta da doença, combater o preconceito e reforçar a importância do diagnóstico precoce e do acesso
+        ao tratamento adequado.
+      </p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Cards de objetivos da campanha -->
+      <article class="reveal group bg-verde-50/60 rounded-2xl p-6 border border-verde-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-12 h-12 rounded-xl bg-white text-verde-500 grid place-items-center shadow-sm group-hover:scale-110 transition"><i class="fa-solid fa-bullhorn text-xl"></i></div>
+        <h3 class="mt-4 font-semibold text-gray-800">Informar</h3>
+        <p class="mt-2 text-sm text-gray-600">Levar informação clara e confiável sobre o que é o linfoma e como ele se manifesta.</p>
+      </article>
+      <article class="reveal group bg-verde-50/60 rounded-2xl p-6 border border-verde-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-12 h-12 rounded-xl bg-white text-verde-500 grid place-items-center shadow-sm group-hover:scale-110 transition"><i class="fa-solid fa-magnifying-glass text-xl"></i></div>
+        <h3 class="mt-4 font-semibold text-gray-800">Detectar cedo</h3>
+        <p class="mt-2 text-sm text-gray-600">Estimular a procura médica diante de gânglios aumentados e sintomas persistentes.</p>
+      </article>
+      <article class="reveal group bg-verde-50/60 rounded-2xl p-6 border border-verde-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-12 h-12 rounded-xl bg-white text-verde-500 grid place-items-center shadow-sm group-hover:scale-110 transition"><i class="fa-solid fa-hand-holding-heart text-xl"></i></div>
+        <h3 class="mt-4 font-semibold text-gray-800">Acolher</h3>
+        <p class="mt-2 text-sm text-gray-600">Apoiar pacientes e familiares, reduzindo o medo e o estigma associados ao câncer.</p>
+      </article>
+      <article class="reveal group bg-verde-50/60 rounded-2xl p-6 border border-verde-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-12 h-12 rounded-xl bg-white text-verde-500 grid place-items-center shadow-sm group-hover:scale-110 transition"><i class="fa-solid fa-people-group text-xl"></i></div>
+        <h3 class="mt-4 font-semibold text-gray-800">Mobilizar</h3>
+        <p class="mt-2 text-sm text-gray-600">Defender políticas públicas, doação de sangue e de medula óssea.</p>
+      </article>
+    </div>
+
+    <!-- Bloco: sistema linfático -->
+    <div class="mt-16 grid lg:grid-cols-2 gap-10 items-center">
+      <img src="/img/linfatico.jpg" alt="Ilustração do sistema linfático humano com linfonodos destacados" loading="lazy" width="1280" height="720"
+           class="reveal rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300" />
+      <div class="reveal">
+        <h3 class="text-2xl font-bold text-gray-800">Entendendo o sistema linfático</h3>
+        <p class="mt-3 text-gray-600">
+          O sistema linfático é formado por vasos, linfonodos (gânglios), baço, timo, amígdalas e medula óssea.
+          Ele transporta a linfa e abriga os <strong>linfócitos</strong>, glóbulos brancos responsáveis por
+          defender o organismo de infecções.
+        </p>
+        <p class="mt-3 text-gray-600">
+          O linfoma surge quando um linfócito sofre alterações genéticas, passa a se multiplicar de forma
+          descontrolada e deixa de morrer no tempo certo. Essas células acumulam-se nos linfonodos e em outros
+          órgãos linfáticos, formando os aumentos de gânglios (ínguas) característicos da doença.
+        </p>
+        <ul class="mt-5 space-y-2 text-sm text-gray-600">
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-verde-500 mt-1"></i> Pode surgir em qualquer idade, inclusive em jovens e crianças.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-verde-500 mt-1"></i> Não é contagioso e não se transmite de pessoa para pessoa.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-verde-500 mt-1"></i> É um dos cânceres com maiores índices de cura quando tratado corretamente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIPOS DE LINFOMA ===================== -->
+<section id="tipos" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center max-w-3xl mx-auto">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Classificação</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Tipos de Linfoma</h2>
+      <p class="mt-4 text-gray-600">Os linfomas dividem-se em dois grandes grupos, diferenciados pela presença de uma célula específica, a célula de Reed-Sternberg, na análise laboratorial.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-8">
+      <article class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-8 hover:shadow-2xl hover:-translate-y-1 transition duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-verde-100 text-verde-600 grid place-items-center"><i class="fa-solid fa-dna"></i></span>
+          <h3 class="text-xl font-bold text-gray-800">Linfoma de Hodgkin (LH)</h3>
+        </div>
+        <p class="mt-4 text-gray-600 text-sm">
+          Caracteriza-se pela presença das células de Reed-Sternberg. Costuma acometer adultos jovens
+          (15 a 35 anos) e pessoas acima de 55 anos, avança de forma ordenada de uma cadeia de gânglios para
+          a vizinha e apresenta <strong>excelentes taxas de cura</strong>.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600">
+          <li class="flex gap-2"><i class="fa-solid fa-angle-right text-verde-400 mt-1"></i> Clássico (esclerose nodular, celularidade mista, rico em linfócitos, depleção linfocitária)</li>
+          <li class="flex gap-2"><i class="fa-solid fa-angle-right text-verde-400 mt-1"></i> Predomínio linfocítico nodular</li>
+        </ul>
+      </article>
+
+      <article class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-8 hover:shadow-2xl hover:-translate-y-1 transition duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-verde-100 text-verde-600 grid place-items-center"><i class="fa-solid fa-viruses"></i></span>
+          <h3 class="text-xl font-bold text-gray-800">Linfoma Não Hodgkin (LNH)</h3>
+        </div>
+        <p class="mt-4 text-gray-600 text-sm">
+          Grupo muito mais amplo, com <strong>mais de 70 subtipos</strong>. É o mais frequente dos dois e pode
+          ter comportamento <em>indolente</em> (crescimento lento) ou <em>agressivo</em> (crescimento rápido,
+          mas frequentemente curável).
+        </p>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600">
+          <li class="flex gap-2"><i class="fa-solid fa-angle-right text-verde-400 mt-1"></i> Difuso de grandes células B (o mais comum)</li>
+          <li class="flex gap-2"><i class="fa-solid fa-angle-right text-verde-400 mt-1"></i> Folicular, de células do manto, de Burkitt, MALT</li>
+          <li class="flex gap-2"><i class="fa-solid fa-angle-right text-verde-400 mt-1"></i> Linfomas de células T e NK</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="reveal mt-10 overflow-x-auto rounded-2xl border border-gray-100 shadow-sm bg-white">
+      <table class="min-w-full text-sm">
+        <thead class="bg-verde-50 text-verde-800">
+          <tr><th class="text-left font-semibold px-6 py-4">Característica</th><th class="text-left font-semibold px-6 py-4">Hodgkin</th><th class="text-left font-semibold px-6 py-4">Não Hodgkin</th></tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 text-gray-600">
+          <tr class="hover:bg-verde-50/50 transition"><td class="px-6 py-4 font-medium text-gray-700">Frequência</td><td class="px-6 py-4">Menos comum</td><td class="px-6 py-4">Mais comum (cerca de 9 em cada 10 casos)</td></tr>
+          <tr class="hover:bg-verde-50/50 transition"><td class="px-6 py-4 font-medium text-gray-700">Célula marcadora</td><td class="px-6 py-4">Reed-Sternberg presente</td><td class="px-6 py-4">Ausente</td></tr>
+          <tr class="hover:bg-verde-50/50 transition"><td class="px-6 py-4 font-medium text-gray-700">Disseminação</td><td class="px-6 py-4">Ordenada, cadeia por cadeia</td><td class="px-6 py-4">Irregular, pode ser extranodal</td></tr>
+          <tr class="hover:bg-verde-50/50 transition"><td class="px-6 py-4 font-medium text-gray-700">Idade típica</td><td class="px-6 py-4">Adultos jovens e idosos</td><td class="px-6 py-4">Aumenta com a idade</td></tr>
+          <tr class="hover:bg-verde-50/50 transition"><td class="px-6 py-4 font-medium text-gray-700">Prognóstico</td><td class="px-6 py-4">Altas taxas de cura</td><td class="px-6 py-4">Variável conforme o subtipo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SINTOMAS ===================== -->
+<section id="sintomas" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Sinais de alerta</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Sintomas do Linfoma</h2>
+        <p class="mt-4 text-gray-600">
+          O sintoma mais característico é o <strong>aumento indolor dos gânglios linfáticos</strong> (ínguas) no
+          pescoço, axilas ou virilha, que persiste por mais de 3 a 4 semanas e não regride com antibióticos.
+          Muitos sinais se confundem com infecções comuns, por isso a avaliação médica é indispensável.
+        </p>
+        <div class="mt-6 rounded-2xl bg-verde-50 border border-verde-100 p-5">
+          <h3 class="font-semibold text-verde-800 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Sintomas "B" (sinais sistêmicos)</h3>
+          <p class="mt-2 text-sm text-gray-600">Febre inexplicada acima de 38 °C, suores noturnos intensos (que molham a roupa de cama) e perda de peso superior a 10% em 6 meses. Sua presença influencia o estadiamento e o tratamento.</p>
+        </div>
+      </div>
+      <img src="/img/sintomas.jpg" alt="Profissional de saúde examinando os gânglios do pescoço de uma paciente" loading="lazy" width="1280" height="720"
+           class="reveal rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300" />
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards de sintomas -->
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-circle-nodes text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Ínguas persistentes</h3>
+        <p class="mt-1 text-sm text-gray-600">Nódulos indolores no pescoço, axilas ou virilha que não desaparecem.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-temperature-high text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Febre sem causa</h3>
+        <p class="mt-1 text-sm text-gray-600">Episódios recorrentes de febre sem infecção identificada.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-droplet text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Suor noturno</h3>
+        <p class="mt-1 text-sm text-gray-600">Sudorese intensa durante a noite, mesmo em ambiente fresco.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-weight-scale text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Perda de peso</h3>
+        <p class="mt-1 text-sm text-gray-600">Emagrecimento involuntário acima de 10% do peso em 6 meses.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-bed text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Cansaço extremo</h3>
+        <p class="mt-1 text-sm text-gray-600">Fadiga persistente que não melhora com repouso.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:border-verde-200 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <i class="fa-solid fa-hand-dots text-verde-500 text-2xl"></i>
+        <h3 class="mt-3 font-semibold text-gray-800">Coceira e tosse</h3>
+        <p class="mt-1 text-sm text-gray-600">Prurido pelo corpo sem lesão de pele, tosse seca ou falta de ar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FATORES DE RISCO ===================== -->
+<section id="riscos" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-3xl">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Atenção</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Fatores de Risco</h2>
+      <p class="mt-4 text-gray-600">Na maior parte dos casos não é possível apontar uma causa única. Alguns fatores, porém, aumentam a probabilidade de desenvolver a doença, ter um fator de risco não significa que a pessoa terá linfoma.</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-shield-virus text-verde-500"></i> Imunidade reduzida</h3>
+        <p class="mt-2 text-sm text-gray-600">HIV/aids, uso prolongado de imunossupressores e transplantes de órgãos.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-bacterium text-verde-500"></i> Infecções</h3>
+        <p class="mt-2 text-sm text-gray-600">Epstein-Barr (mononucleose), HTLV-1, hepatite C e <em>Helicobacter pylori</em>.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-user-clock text-verde-500"></i> Idade e sexo</h3>
+        <p class="mt-2 text-sm text-gray-600">O risco de linfoma não Hodgkin cresce com a idade; homens são levemente mais afetados.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-flask text-verde-500"></i> Exposição química</h3>
+        <p class="mt-2 text-sm text-gray-600">Contato ocupacional com benzeno, agrotóxicos e solventes orgânicos.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-radiation text-verde-500"></i> Radiação e tratamentos</h3>
+        <p class="mt-2 text-sm text-gray-600">Radioterapia ou quimioterapia prévias para outros tipos de câncer.</p>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-6 shadow-sm border-l-4 border-verde-400 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-people-roof text-verde-500"></i> Histórico familiar</h3>
+        <p class="mt-2 text-sm text-gray-600">Parentes de primeiro grau com linfoma e doenças autoimunes (lúpus, artrite reumatoide).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIAGNÓSTICO ===================== -->
+<section id="diagnostico" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <img src="/img/microscopio.jpg" alt="Células linfocitárias observadas ao microscópio em laboratório" loading="lazy" width="1280" height="720"
+           class="reveal order-2 lg:order-1 rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300" />
+      <div class="reveal order-1 lg:order-2">
+        <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Investigação</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Como é feito o diagnóstico</h2>
+        <p class="mt-4 text-gray-600">O diagnóstico definitivo do linfoma <strong>só é possível pela biópsia</strong> do gânglio ou do tecido acometido, analisada por um patologista com exames de imuno-histoquímica.</p>
+        <ol class="mt-6 space-y-4">
+          <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-verde-500 text-white grid place-items-center text-sm font-bold">1</span><div><h3 class="font-semibold text-gray-800">Consulta e exame físico</h3><p class="text-sm text-gray-600">Histórico dos sintomas e palpação das cadeias ganglionares, fígado e baço.</p></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-verde-500 text-white grid place-items-center text-sm font-bold">2</span><div><h3 class="font-semibold text-gray-800">Exames de sangue</h3><p class="text-sm text-gray-600">Hemograma, LDH, VHS, função renal e hepática, sorologias virais.</p></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-verde-500 text-white grid place-items-center text-sm font-bold">3</span><div><h3 class="font-semibold text-gray-800">Biópsia do linfonodo</h3><p class="text-sm text-gray-600">Padrão-ouro: define o tipo e o subtipo por histopatologia e imuno-histoquímica.</p></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-verde-500 text-white grid place-items-center text-sm font-bold">4</span><div><h3 class="font-semibold text-gray-800">Imagem e estadiamento</h3><p class="text-sm text-gray-600">Tomografia e PET-CT determinam os estágios I a IV; pode incluir biópsia de medula óssea.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRATAMENTO ===================== -->
+<section id="tratamento" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center max-w-3xl mx-auto">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Cuidado</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Tratamento</h2>
+      <p class="mt-4 text-gray-600">O tratamento é individualizado e depende do tipo, do subtipo, do estágio, da idade e das condições clínicas do paciente. Em linfomas indolentes assintomáticos, a conduta pode ser apenas o acompanhamento vigilante.</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-syringe text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Quimioterapia</h3><p class="mt-1 text-sm text-gray-600">Combinações como ABVD (Hodgkin) e CHOP (não Hodgkin), em ciclos programados.</p></div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-bullseye text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Imunoterapia e alvo</h3><p class="mt-1 text-sm text-gray-600">Anticorpos monoclonais (ex.: rituximabe) e inibidores dirigidos às células doentes.</p></div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-wave-square text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Radioterapia</h3><p class="mt-1 text-sm text-gray-600">Aplicada em regiões localizadas, isolada ou complementando a quimioterapia.</p></div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-bone text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Transplante de medula</h3><p class="mt-1 text-sm text-gray-600">Indicado em recidivas ou casos refratários, com células do próprio paciente ou de doador.</p></div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-microchip text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Terapia CAR-T</h3><p class="mt-1 text-sm text-gray-600">Células de defesa do paciente reprogramadas em laboratório para atacar o linfoma.</p></div>
+      <div class="reveal bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-user-nurse text-verde-500 text-2xl"></i><h3 class="mt-3 font-semibold text-gray-800">Cuidado multiprofissional</h3><p class="mt-1 text-sm text-gray-600">Nutrição, psicologia, fisioterapia e controle de efeitos colaterais durante todo o percurso.</p></div>
+    </div>
+
+    <img src="/img/tratamento.jpg" alt="Sala moderna de infusão de quimioterapia com poltronas confortáveis" loading="lazy" width="1280" height="720"
+         class="reveal mt-12 w-full rounded-3xl shadow-lg border border-gray-100 object-cover max-h-[420px]" />
+  </div>
+</section>
+
+<!-- ===================== PREVENÇÃO ===================== -->
+<section id="prevencao" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Cuidar todos os dias</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Prevenção e hábitos saudáveis</h2>
+      <p class="mt-4 text-gray-600">Não existe forma comprovada de prevenir totalmente o linfoma, mas é possível reduzir riscos e fortalecer o organismo:</p>
+      <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-apple-whole text-verde-500 mt-0.5"></i> Alimentação equilibrada, rica em frutas, verduras e fibras</li>
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-person-running text-verde-500 mt-0.5"></i> Atividade física regular e peso saudável</li>
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-ban-smoking text-verde-500 mt-0.5"></i> Não fumar e evitar o consumo abusivo de álcool</li>
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-mask-face text-verde-500 mt-0.5"></i> Usar proteção contra agrotóxicos e solventes no trabalho</li>
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-shield-heart text-verde-500 mt-0.5"></i> Prevenir infecções: vacinação, sexo seguro e tratamento do H. pylori</li>
+        <li class="flex items-start gap-3 bg-verde-50 rounded-xl p-3 border border-verde-100"><i class="fa-solid fa-calendar-check text-verde-500 mt-0.5"></i> Consultas e exames de rotina, mesmo se sentindo bem</li>
+      </ul>
+    </div>
+    <img src="/img/prevencao.jpg" alt="Alimentos saudáveis, garrafa de água e tênis de corrida sobre fundo branco" loading="lazy" width="1280" height="720"
+         class="reveal rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition duration-300" />
+  </div>
+</section>
+
+<!-- ===================== DIAGNÓSTICO PRECOCE ===================== -->
+<section id="precoce" class="py-20 bg-gradient-to-br from-verde-500 to-verde-700 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="uppercase tracking-widest text-xs font-semibold text-verde-100">Por que agir cedo</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold">A importância do diagnóstico precoce</h2>
+      <p class="mt-4 text-verde-50">
+        Quanto mais cedo o linfoma é identificado, menor a extensão da doença, menos agressivo é o tratamento
+        necessário e maiores são as chances de cura. Em estágios iniciais, o linfoma de Hodgkin ultrapassa
+        <strong>80% a 90% de cura</strong>, e muitos linfomas não Hodgkin agressivos também são curáveis.
+      </p>
+      <div class="mt-8 grid sm:grid-cols-3 gap-4">
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 hover:bg-white/25 transition"><i class="fa-solid fa-clock text-2xl"></i><p class="mt-2 font-semibold">3 a 4 semanas</p><p class="text-sm text-verde-50">tempo máximo para investigar uma íngua persistente</p></div>
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 hover:bg-white/25 transition"><i class="fa-solid fa-chart-line text-2xl"></i><p class="mt-2 font-semibold">Menos sequelas</p><p class="text-sm text-verde-50">tratamentos mais curtos e menos tóxicos</p></div>
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 hover:bg-white/25 transition"><i class="fa-solid fa-hand-holding-medical text-2xl"></i><p class="mt-2 font-semibold">Mais qualidade</p><p class="text-sm text-verde-50">retorno mais rápido à rotina e ao trabalho</p></div>
+      </div>
+    </div>
+    <img src="/img/consulta.jpg" alt="Médica conversando com pacientes em consultório iluminado" loading="lazy" width="1280" height="720"
+         class="reveal rounded-3xl shadow-2xl border border-white/20" />
+  </div>
+</section>
+
+<!-- ===================== VÍDEOS ===================== -->
+<section id="videos" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Assista</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Vídeos sobre o Linfoma</h2>
+      <p class="mt-4 text-gray-600">Conteúdos em vídeo para entender a doença e a campanha de forma simples e direta.</p>
+    </div>
+    <div class="mt-12 grid lg:grid-cols-2 gap-8">
+      <figure class="reveal bg-gray-50 rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-xl transition duration-300">
+        <div class="aspect-video overflow-hidden rounded-xl">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/CnIcHz77rN8" title="Agosto Verde Claro - Tudo sobre os linfomas" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <figcaption class="mt-3 px-2 pb-2 text-sm font-medium text-gray-700"><i class="fa-brands fa-youtube text-red-500 mr-2"></i>Agosto Verde Claro — tudo sobre os linfomas</figcaption>
+      </figure>
+      <figure class="reveal bg-gray-50 rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-xl transition duration-300">
+        <div class="aspect-video overflow-hidden rounded-xl">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/yn-c18vn8dc" title="Linfoma: o que é? Quais os sintomas?" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <figcaption class="mt-3 px-2 pb-2 text-sm font-medium text-gray-700"><i class="fa-brands fa-youtube text-red-500 mr-2"></i>Linfoma: o que é? Quais são os sintomas?</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA (completa as 8 imagens) ===================== -->
+<section id="galeria" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Galeria</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Juntos pela conscientização</h2>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <figure class="reveal group relative overflow-hidden rounded-2xl shadow-sm">
+        <img src="/img/comunidade.jpg" alt="Pessoas usando laços verde claro em evento de conscientização" loading="lazy" width="1280" height="720" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-gray-900/80 to-transparent text-white text-sm p-4">Mobilização e apoio coletivo</figcaption>
+      </figure>
+      <figure class="reveal group relative overflow-hidden rounded-2xl shadow-sm">
+        <img src="/img/consulta.jpg" alt="Equipe médica em atendimento humanizado" loading="lazy" width="1280" height="720" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-gray-900/80 to-transparent text-white text-sm p-4">Atendimento humanizado</figcaption>
+      </figure>
+      <figure class="reveal group relative overflow-hidden rounded-2xl shadow-sm">
+        <img src="/img/ribbon.jpg" alt="Laço verde claro símbolo do combate ao linfoma" loading="lazy" width="1280" height="720" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-gray-900/80 to-transparent text-white text-sm p-4">O símbolo da campanha</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz" class="py-20 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center">
+      <p class="text-verde-500 font-semibold uppercase tracking-widest text-xs">Interatividade</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-800">Quiz: teste seus conhecimentos</h2>
+      <p class="mt-4 text-gray-600">12 perguntas com feedback imediato. Ao final, veja sua pontuação e reinicie quando quiser.</p>
+    </div>
+
+    <div class="reveal mt-10 bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-10">
+      <!-- Painel da pergunta -->
+      <div id="quizPainel">
+        <div class="flex items-center justify-between text-sm text-gray-500">
+          <span>Pergunta <strong id="qAtual" class="text-verde-600">1</strong> de <span id="qTotal">12</span></span>
+          <span><i class="fa-solid fa-star text-verde-500"></i> Acertos: <strong id="qAcertos" class="text-verde-600">0</strong></span>
+        </div>
+        <div class="mt-3 h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+          <div id="qBarra" class="h-full bg-verde-500 rounded-full transition-all duration-500" style="width:0%"></div>
+        </div>
+
+        <h3 id="qTexto" class="mt-6 text-lg sm:text-xl font-semibold text-gray-800"></h3>
+        <div id="qOpcoes" class="mt-5 grid gap-3"></div>
+
+        <div id="qFeedback" class="hidden mt-5 rounded-xl p-4 text-sm"></div>
+
+        <div class="mt-6 flex justify-end">
+          <button id="btnProxima" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-verde-500 text-white font-semibold hover:bg-verde-600 hover:-translate-y-0.5 transition">
+            Próxima <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel do resultado -->
+      <div id="quizResultado" class="hidden text-center py-4">
+        <div class="mx-auto w-24 h-24 rounded-full bg-verde-100 text-verde-600 grid place-items-center text-4xl"><i class="fa-solid fa-trophy"></i></div>
+        <h3 class="mt-5 text-2xl font-bold text-gray-800">Quiz concluído!</h3>
+        <p class="mt-2 text-gray-600">Você acertou <strong id="rAcertos" class="text-verde-600"></strong> de <span id="rTotal"></span> perguntas (<span id="rPct"></span>).</p>
+        <p id="rMensagem" class="mt-4 max-w-xl mx-auto text-gray-600"></p>
+        <button id="btnReiniciar" class="mt-8 inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-verde-500 text-white font-semibold shadow-lg shadow-verde-200 hover:bg-verde-600 hover:-translate-y-0.5 transition">
+          <i class="fa-solid fa-rotate-right"></i> Reiniciar quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="bg-gray-800 text-gray-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid md:grid-cols-3 gap-10">
+    <div>
+      <p class="flex items-center gap-2 text-white font-bold text-lg"><i class="fa-solid fa-ribbon text-verde-400"></i> Agosto Verde Claro</p>
+      <p class="mt-3 text-sm text-gray-400">Campanha de conscientização sobre o linfoma. Conteúdo educativo, não substitui a avaliação de um profissional de saúde.</p>
+    </div>
+    <div>
+      <h3 class="text-white font-semibold">Navegação</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="#campanha" class="hover:text-verde-300 transition">A Campanha</a></li>
+        <li><a href="#sintomas" class="hover:text-verde-300 transition">Sintomas</a></li>
+        <li><a href="#tratamento" class="hover:text-verde-300 transition">Tratamento</a></li>
+        <li><a href="#quiz" class="hover:text-verde-300 transition">Quiz</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-white font-semibold">Créditos</h3>
+      <p class="mt-3 text-sm">Website desenvolvido por <strong class="text-white">Melanie Martins do curso de Desenvolvimento de Sistemas</strong></p>
+      <p class="mt-2 text-sm"><i class="fa-solid fa-school text-verde-400 mr-2"></i>SENAI Gaspar Ricardo Júnior</p>
+      <p class="mt-2 text-sm"><i class="fa-solid fa-chalkboard-user text-verde-400 mr-2"></i>Professores: Adriano Mazetto e Leandro Rosa</p>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-xs text-gray-400">
+    © <span id="ano"></span> Agosto Verde Claro — Projeto educacional. Todos os direitos reservados.
+  </div>
+</footer>
+
+<!-- Botão voltar ao topo -->
+<button id="btnTopo" aria-label="Voltar ao topo"
+        class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-verde-500 text-white shadow-lg opacity-0 pointer-events-none hover:bg-verde-600 transition-all duration-300">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 1. Ano do rodapé ---------- */
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  /* ---------- 2. Menu mobile ---------- */
+  var btnMenu = document.getElementById('btnMenu');
+  var menuMobile = document.getElementById('menuMobile');
+  var iconMenu = document.getElementById('iconMenu');
+
+  btnMenu.addEventListener('click', function () {
+    menuMobile.classList.toggle('hidden');
+    iconMenu.className = menuMobile.classList.contains('hidden') ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+  });
+  // Fecha o menu ao clicar em qualquer link
+  menuMobile.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menuMobile.classList.add('hidden');
+      iconMenu.className = 'fa-solid fa-bars';
+    });
+  });
+
+  /* ---------- 3. Cabeçalho com sombra + botão topo ---------- */
+  var header = document.getElementById('header');
+  var btnTopo = document.getElementById('btnTopo');
+
+  function aoRolar() {
+    var y = window.scrollY;
+    header.classList.toggle('shadow-md', y > 10);
+    if (y > 400) {
+      btnTopo.classList.remove('opacity-0', 'pointer-events-none');
+    } else {
+      btnTopo.classList.add('opacity-0', 'pointer-events-none');
+    }
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+
+  btnTopo.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 4. Rolagem suave (fallback para navegadores sem scroll-behavior) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var alvo = document.querySelector(link.getAttribute('href'));
+      if (!alvo) return;
+      e.preventDefault();
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- 5. Animações de entrada (IntersectionObserver) ---------- */
+  var observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('is-visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el, i) {
+    el.style.transitionDelay = (i % 4) * 80 + 'ms';
+    observador.observe(el);
+  });
+
+  /* ---------- 6. QUIZ ---------- */
+  var perguntas = [
+    { p: 'O linfoma é um câncer que se origina em qual sistema do corpo?',
+      o: ['Sistema digestório', 'Sistema linfático', 'Sistema respiratório', 'Sistema nervoso'], c: 1,
+      e: 'O linfoma começa nos linfócitos, células de defesa que fazem parte do sistema linfático.' },
+
+    { p: 'Quais são os dois grandes grupos de linfoma?',
+      o: ['Agudo e crônico', 'Benigno e maligno', 'Hodgkin e não Hodgkin', 'Primário e secundário'], c: 2,
+      e: 'A divisão clássica é entre linfoma de Hodgkin e linfoma não Hodgkin.' },
+
+    { p: 'Qual célula é característica do linfoma de Hodgkin?',
+      o: ['Célula de Reed-Sternberg', 'Célula falciforme', 'Célula de Kupffer', 'Célula NK'], c: 0,
+      e: 'A presença da célula de Reed-Sternberg na biópsia define o linfoma de Hodgkin.' },
+
+    { p: 'Qual é o sintoma mais característico do linfoma?',
+      o: ['Dor de cabeça intensa', 'Aumento indolor dos gânglios linfáticos', 'Manchas roxas nas pernas', 'Queda de cabelo'], c: 1,
+      e: 'Ínguas indolores e persistentes no pescoço, axilas ou virilha são o sinal mais típico.' },
+
+    { p: 'Os chamados "sintomas B" incluem:',
+      o: ['Febre, suor noturno e perda de peso', 'Tontura, náusea e vômito', 'Coceira, espirros e coriza', 'Dor lombar e cãibras'], c: 0,
+      e: 'Febre inexplicada, sudorese noturna intensa e perda de mais de 10% do peso em 6 meses.' },
+
+    { p: 'Qual exame confirma o diagnóstico de linfoma?',
+      o: ['Hemograma completo', 'Raio-X de tórax', 'Biópsia do linfonodo', 'Ultrassonografia abdominal'], c: 2,
+      e: 'Somente a biópsia, com análise histopatológica e imuno-histoquímica, confirma o diagnóstico.' },
+
+    { p: 'Qual destes é um fator de risco reconhecido para o linfoma?',
+      o: ['Beber muita água', 'Imunidade comprometida (HIV, imunossupressores)', 'Praticar exercícios', 'Dormir 8 horas por noite'], c: 1,
+      e: 'A imunossupressão aumenta o risco, assim como certas infecções virais e exposições químicas.' },
+
+    { p: 'A cor que simboliza a campanha de agosto contra o linfoma é:',
+      o: ['Rosa', 'Azul-marinho', 'Verde claro (lime green)', 'Amarelo'], c: 2,
+      e: 'O laço verde claro é o símbolo mundial da conscientização sobre o linfoma.' },
+
+    { p: 'Sobre o linfoma não Hodgkin, é correto afirmar:',
+      o: ['Possui apenas um subtipo', 'Tem mais de 70 subtipos diferentes', 'Atinge somente crianças', 'Nunca precisa de tratamento'], c: 1,
+      e: 'O LNH reúne mais de 70 subtipos, com comportamentos indolentes ou agressivos.' },
+
+    { p: 'Qual tratamento utiliza células de defesa do próprio paciente reprogramadas em laboratório?',
+      o: ['Radioterapia', 'Terapia CAR-T', 'Cirurgia', 'Fototerapia'], c: 1,
+      e: 'Na terapia CAR-T, linfócitos T do paciente são modificados para reconhecer e atacar o tumor.' },
+
+    { p: 'Uma íngua que persiste sem causa aparente deve ser investigada após aproximadamente:',
+      o: ['24 horas', '3 a 4 semanas', '2 anos', 'Nunca precisa investigar'], c: 1,
+      e: 'Gânglios aumentados por mais de 3 a 4 semanas exigem avaliação médica.' },
+
+    { p: 'Por que o diagnóstico precoce do linfoma é tão importante?',
+      o: ['Porque elimina a necessidade de médicos', 'Porque aumenta as chances de cura e reduz a agressividade do tratamento', 'Porque torna a doença contagiosa', 'Porque impede exames de imagem'], c: 1,
+      e: 'Detectado cedo, o linfoma exige tratamentos mais curtos e alcança altas taxas de cura.' }
+  ];
+
+  var indice = 0, acertos = 0, respondida = false;
+
+  // Elementos do quiz
+  var elAtual = document.getElementById('qAtual');
+  var elTotal = document.getElementById('qTotal');
+  var elAcertos = document.getElementById('qAcertos');
+  var elBarra = document.getElementById('qBarra');
+  var elTexto = document.getElementById('qTexto');
+  var elOpcoes = document.getElementById('qOpcoes');
+  var elFeedback = document.getElementById('qFeedback');
+  var btnProxima = document.getElementById('btnProxima');
+  var painel = document.getElementById('quizPainel');
+  var resultado = document.getElementById('quizResultado');
+
+  elTotal.textContent = perguntas.length;
+
+  function renderizar() {
+    var q = perguntas[indice];
+    respondida = false;
+
+    elAtual.textContent = indice + 1;
+    elAcertos.textContent = acertos;
+    elBarra.style.width = (indice / perguntas.length) * 100 + '%';
+    elTexto.textContent = q.p;
+    elFeedback.className = 'hidden mt-5 rounded-xl p-4 text-sm';
+    btnProxima.classList.add('hidden');
+    elOpcoes.innerHTML = '';
+
+    q.o.forEach(function (opcao, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'text-left w-full px-5 py-3 rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-verde-400 hover:bg-verde-50 transition duration-200';
+      btn.innerHTML = '<span class="inline-flex w-7 h-7 mr-3 rounded-lg bg-gray-100 text-gray-600 items-center justify-center text-xs font-bold">' +
+                      String.fromCharCode(65 + i) + '</span>' + opcao;
+      btn.addEventListener('click', function () { responder(i, btn); });
+      elOpcoes.appendChild(btn);
+    });
+  }
+
+  function responder(escolha, botao) {
+    if (respondida) return;         // impede múltiplas respostas
+    respondida = true;
+
+    var q = perguntas[indice];
+    var correta = escolha === q.c;
+    if (correta) acertos++;
+    elAcertos.textContent = acertos;
+
+    // Desabilita e destaca as alternativas
+    Array.prototype.forEach.call(elOpcoes.children, function (b, i) {
+      b.disabled = true;
+      b.classList.remove('hover:border-verde-400', 'hover:bg-verde-50');
+      if (i === q.c) b.className += ' border-verde-500 bg-verde-50 text-verde-800 font-semibold';
+      else if (b === botao) b.className += ' border-red-300 bg-red-50 text-red-700';
+      else b.classList.add('opacity-60');
+    });
+
+    // Feedback imediato
+    elFeedback.className = 'mt-5 rounded-xl p-4 text-sm border ' +
+      (correta ? 'bg-verde-50 border-verde-200 text-verde-800' : 'bg-red-50 border-red-200 text-red-700');
+    elFeedback.innerHTML = '<strong><i class="fa-solid ' + (correta ? 'fa-circle-check' : 'fa-circle-xmark') + ' mr-2"></i>' +
+      (correta ? 'Correto!' : 'Resposta correta: ' + q.o[q.c] + '.') + '</strong><br><span class="text-gray-600">' + q.e + '</span>';
+
+    btnProxima.classList.remove('hidden');
+    btnProxima.innerHTML = (indice === perguntas.length - 1)
+      ? 'Ver resultado <i class="fa-solid fa-flag-checkered"></i>'
+      : 'Próxima <i class="fa-solid fa-arrow-right"></i>';
+  }
+
+  btnProxima.addEventListener('click', function () {
+    if (indice < perguntas.length - 1) { indice++; renderizar(); }
+    else mostrarResultado();
+  });
+
+  function mostrarResultado() {
+    var pct = Math.round((acertos / perguntas.length) * 100);
+    painel.classList.add('hidden');
+    resultado.classList.remove('hidden');
+    document.getElementById('rAcertos').textContent = acertos;
+    document.getElementById('rTotal').textContent = perguntas.length;
+    document.getElementById('rPct').textContent = pct + '%';
+
+    var msg;
+    if (pct === 100)      msg = 'Perfeito! Você domina o tema e pode ajudar a espalhar informação de qualidade sobre o linfoma.';
+    else if (pct >= 75)   msg = 'Muito bom! Seu conhecimento sobre o linfoma está sólido. Revise os pontos que errou e compartilhe a campanha.';
+    else if (pct >= 50)   msg = 'Bom começo! Releia as seções de sintomas e diagnóstico para reforçar o aprendizado.';
+    else                  msg = 'Vale revisar o conteúdo do site com calma: informação é a melhor ferramenta de prevenção.';
+    document.getElementById('rMensagem').textContent = msg;
+  }
+
+  document.getElementById('btnReiniciar').addEventListener('click', function () {
+    indice = 0; acertos = 0;
+    resultado.classList.add('hidden');
+    painel.classList.remove('hidden');
+    renderizar();
+    document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  renderizar(); // inicializa o quiz
+})();
+</script>
+</body>
+</html>
